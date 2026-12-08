@@ -32,8 +32,8 @@ main{flex:1;padding:0 var(--rand) 40px}
 .einzel[hidden]{display:none}
 .buehne{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 .buehne img{max-width:100%;max-height:100%;width:auto;height:auto}
-.einzel button{position:absolute;top:0;bottom:0;width:50%;border:0;background:none;z-index:2}
-.einzel .zurueck{left:0;cursor:w-resize}.einzel .vor{right:0;cursor:e-resize}
+.einzel button{position:absolute;top:0;bottom:0;width:33.334%;border:0;background:none;z-index:2}
+.einzel .zurueck{left:0;cursor:w-resize}.einzel .vor{right:0;cursor:e-resize}.einzel .mitte{left:33.333%;cursor:zoom-out}
 .leiste{position:absolute;left:0;right:0;bottom:-46px;display:flex;justify-content:center;align-items:center;gap:12px;font-family:Montserrat,"Helvetica Neue",Arial,sans-serif;font-weight:600;font-size:12px;color:#555;text-transform:uppercase;z-index:3}
 .leiste svg{display:block;fill:#555}.leiste a{padding:6px}.leiste a:hover svg{fill:#000}
 body.einzelansicht .raster,body.einzelansicht .unterzeile{display:none}
@@ -107,10 +107,10 @@ html.vollbild-an{overflow:hidden}
 .einzel.vollbild .leiste{bottom:16px;color:#fff;mix-blend-mode:difference}
 .einzel.vollbild .leiste svg{fill:#fff}
 .einzel.vollbild .leiste a{cursor:pointer}
-.pfeil{position:fixed;left:0;top:0;z-index:57;pointer-events:none;mix-blend-mode:difference;opacity:0;transition:opacity .15s}
+.pfeil{position:fixed;left:0;top:0;z-index:57;pointer-events:none;opacity:0;transition:opacity .15s}
 .pfeil.an{opacity:1}
-.pfeil svg{display:block;transition:transform .2s ease}
-.pfeil.links svg{transform:scaleX(-1)}
+.pfeil svg{display:block}.pfeil path{fill:#48FA79;opacity:0;transition:opacity .15s}
+.pfeil[data-zone=links] .p-links,.pfeil[data-zone=mitte] .p-mitte,.pfeil[data-zone=rechts] .p-rechts{opacity:1}
 @media (hover:none){.pfeil{display:none}.einzel.vollbild button{cursor:pointer}}
 
 /* Dunkle Galeriefarben: helle Schrift */

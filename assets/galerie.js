@@ -36,12 +36,12 @@
       document.body.classList.add('einzelansicht'); e.hidden=false; window.scrollTo(0,0); if(e.classList.contains('vollbild')){ e.style.background=getComputedStyle(document.body).backgroundColor; gross.style.maxWidth=''; document.documentElement.classList.add('vollbild-an'); }
     }
     function geh(d){ location.replace('#bild-'+(((i+d+bilder.length)%bilder.length)+1)); zeig(); }
-    e.querySelector('.vor').onclick=function(){geh(1)}; e.querySelector('.zurueck').onclick=function(){geh(-1)};
+    e.querySelector('.vor').onclick=function(){geh(1)}; e.querySelector('.zurueck').onclick=function(){geh(-1)}; var mi=e.querySelector('.mitte'); if(mi) mi.onclick=function(){ location.hash=''; };
     document.addEventListener('keydown',function(ev){ if(e.hidden)return; if(ev.key==='ArrowRight')geh(1); if(ev.key==='ArrowLeft')geh(-1); if(ev.key==='Escape')location.hash=''; });
-    // Vollbild-Ansicht (wie mikemielcarzphotography.com): Mauszeiger wird zum Pfeil, der das Negativ des Bildes zeigt
+    // Vollbild-Ansicht wie auf der alten photofolio-Seite: gruener Mauszeiger, links Pfeil zurueck, rechts Pfeil vor, in der Mitte vier Kaestchen = zurueck zur Galerie-Uebersicht
     var pf=e.querySelector('.pfeil');
     if(pf){
-      e.addEventListener('mousemove',function(ev){ var links=ev.clientX<innerWidth/2; pf.classList.toggle('links',links); pf.style.transform='translate('+(ev.clientX-20)+'px,'+(ev.clientY-20)+'px)'; pf.classList.add('an'); });
+      e.addEventListener('mousemove',function(ev){ var x=ev.clientX/innerWidth, zone=x<1/3?'links':(x>2/3?'rechts':'mitte'); pf.dataset.zone=zone; pf.style.transform='translate('+(ev.clientX-20)+'px,'+(ev.clientY-20)+'px)'; pf.classList.add('an'); });
       e.addEventListener('mouseleave',function(){ pf.classList.remove('an'); });
     }
     window.addEventListener('hashchange',zeig); zeig();
