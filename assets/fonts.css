@@ -1,0 +1,4 @@
+/* Schriften lokal eingebunden (keine Verbindung zu Google-Servern) */
+@font-face{font-family:Montserrat;font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/montserrat-var-latin.woff2) format("woff2")}
+@font-face{font-family:Lato;font-style:normal;font-weight:300;font-display:swap;src:url(fonts/lato-light-latin.woff) format("woff")}
+@font-face{font-family:Lato;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/lato-regular-latin.woff) format("woff")}
