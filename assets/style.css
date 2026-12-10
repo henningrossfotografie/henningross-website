@@ -48,6 +48,10 @@ body.einzelansicht .raster,body.einzelansicht .unterzeile{display:none}
 .kontakt h2{margin-top:48px}
 .kontakt p{margin-bottom:0}
 .kontakt .gross{font-size:19px}
+.kontakt .sozial{display:flex;flex-direction:column;align-items:flex-start;gap:10px;font-size:19px;margin-top:4px}
+.kontakt .sozial a{display:inline-flex;align-items:center;gap:12px;color:#111;transition:opacity .2s}
+.kontakt .sozial a:hover,.kontakt .sozial a:focus-visible{opacity:.55}
+.kontakt .sozial svg{display:block;width:26px;height:26px;flex:none}
 .kontakt hr{border:0;border-top:1px solid #000;width:200px;margin:22px 0}
 .kontakt a:hover{text-decoration:underline}
 .kontakt .kunden{font-weight:400;font-size:15px;line-height:1.6}
