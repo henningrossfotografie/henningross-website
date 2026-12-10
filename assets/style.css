@@ -26,6 +26,8 @@ main{flex:1;padding:0 var(--rand) 40px}
 .kachel:hover::after,.kachel:focus-visible::after{opacity:.25}
 .kachel:hover .titel,.kachel:focus-visible .titel{opacity:1}
 .uebersicht .kachel{cursor:pointer}
+/* Handy und Tablet (kein Drueberfahren moeglich): Titel immer sichtbar, in 50 % Weiss */
+@media (hover:none){.kachel .titel{opacity:1;color:rgba(255,255,255,.5)}}
 .uebersicht .kachel:hover::after{opacity:.12}
 /* Einzelbild */
 .einzel{position:relative;height:calc(100vh - clamp(120px,11.25vw,180px) - 110px);min-height:260px}
