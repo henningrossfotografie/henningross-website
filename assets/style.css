@@ -140,3 +140,21 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:n
 .rechtstext h2{font-family:Montserrat,"Helvetica Neue",Arial,sans-serif;font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase;margin:30px 0 8px}
 .rechtstext p,.rechtstext ul{margin-bottom:12px}.rechtstext ul{padding-left:20px}
 .rechtstext a{text-decoration:underline}
+
+/* Newsletter-Fenster auf der Kontaktseite (oeffnet nur auf Klick) */
+.nl-overlay{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:20px}
+.nl-overlay[hidden]{display:none}
+.nl-box{position:relative;background:#fff;color:#111;width:min(400px,100%);max-height:100%;overflow:auto;padding:38px 36px 34px;font-weight:400;font-size:15px;line-height:1.45}
+.nl-box h2{font-size:24px;font-weight:700;margin:0 0 10px}
+.nl-box .nl-unter{font-size:17px;margin:0 0 26px}
+.nl-box label{display:block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:18px}
+.nl-box input[type=text],.nl-box input[type=email]{display:block;width:100%;margin-top:8px;height:46px;padding:0 12px;border:1px solid #c8c8c8;border-radius:3px;font:inherit;font-size:16px;text-transform:none;letter-spacing:0;background:#fff;color:#111}
+.nl-box input:focus{outline:2px solid #111;outline-offset:-1px;border-color:#111}
+.nl-falle{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.nl-senden{margin-top:6px;padding:13px 30px;border:1px solid #111;background:none;color:#111;font:inherit;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s}
+.nl-senden:hover,.nl-senden:focus-visible{background:#111;color:#fff}
+.nl-klein{font-size:12px;color:#666;margin:18px 0 0}
+.nl-klein a{text-decoration:underline}
+.nl-zu{position:absolute;top:10px;right:14px;border:0;background:none;font-size:30px;line-height:1;color:#666;cursor:pointer;padding:4px}
+.nl-zu:hover{color:#111}
+.kontakt .sozial .nl-auf{cursor:pointer}
