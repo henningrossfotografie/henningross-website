@@ -1,4 +1,9 @@
 User-agent: *
 Allow: /
 
+User-agent: Googlebot-Image
+Disallow: /bilder/kacheln/
+Disallow: /bilder/start/
+Allow: /
+
 Sitemap: https://www.henningross.de/sitemap.xml
