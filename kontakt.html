@@ -58,6 +58,38 @@ function zu(){o.hidden=true;document.documentElement.style.overflow="";if(locati
 o.querySelector(".nl-zu").addEventListener("click",zu);o.addEventListener("click",function(e){if(e.target===o)zu()});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!o.hidden)zu()});
 f.addEventListener("submit",function(){gesendet=true;setTimeout(function(){f.hidden=true;d.hidden=false},400)});
 if(location.hash==="#newsletter")auf();})();</script>
+<script>
+/* Schwebendes Portrait: treibt langsam ueber den oberen Bereich der Kontaktseite, prallt an den Raendern ab und laesst sich mit der Maus greifen und wegschubsen. Nur auf grossen Bildschirmen und ohne "Bewegung reduzieren". */
+(function(){
+ var p=document.querySelector('.kontakt .portrait');
+ if(!p||!window.matchMedia||matchMedia('(prefers-reduced-motion: reduce)').matches||!matchMedia('(min-width: 900px) and (hover: hover)').matches)return;
+ var box=p.parentElement,img=p.querySelector('img');if(img)img.draggable=false;
+ p.style.position='relative';p.style.zIndex='5';p.style.cursor='grab';p.style.touchAction='none';p.style.willChange='transform';p.style.userSelect='none';
+ var x=0,y=0,vx=24,vy=15,BASIS=28,greift=false,lx=0,ly=0,lt=0,g={};
+ function grenzen(){var b=box.getBoundingClientRect(),r=p.getBoundingClientRect(),l0=r.left-x,t0=r.top-y;
+  g.minX=b.left-l0;g.maxX=b.right-(l0+r.width);g.minY=-20;g.maxY=Math.max(60,innerHeight*0.92-r.height-(t0-b.top)-40);}
+ function setzen(){p.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0)';}
+ var vorher=performance.now();
+ function schritt(t){var dt=Math.min(0.05,(t-vorher)/1000);vorher=t;
+  if(!greift){var s=Math.hypot(vx,vy)||1;
+   if(s>BASIS)f=Math.pow(0.12,dt),vx*=Math.max(f,BASIS/s),vy*=Math.max(f,BASIS/s);else if(s<BASIS*0.95)vx*=BASIS/s,vy*=BASIS/s;
+   x+=vx*dt;y+=vy*dt;
+   if(x<g.minX){x=g.minX;vx=Math.abs(vx);}if(x>g.maxX){x=g.maxX;vx=-Math.abs(vx);}
+   if(y<g.minY){y=g.minY;vy=Math.abs(vy);}if(y>g.maxY){y=g.maxY;vy=-Math.abs(vy);}
+   setzen();}
+  requestAnimationFrame(schritt);}
+ var f;
+ p.addEventListener('pointerdown',function(e){greift=true;p.setPointerCapture(e.pointerId);p.style.cursor='grabbing';lx=e.clientX;ly=e.clientY;lt=performance.now();vx=vy=0;e.preventDefault();});
+ p.addEventListener('pointermove',function(e){if(!greift)return;var t=performance.now(),dx=e.clientX-lx,dy=e.clientY-ly,d=Math.max(8,t-lt);
+  x=Math.min(g.maxX,Math.max(g.minX,x+dx));y=Math.min(g.maxY,Math.max(g.minY,y+dy));
+  vx=vx*0.6+dx/d*1000*0.4;vy=vy*0.6+dy/d*1000*0.4;lx=e.clientX;ly=e.clientY;lt=t;setzen();});
+ function los(){if(!greift)return;greift=false;p.style.cursor='grab';var s=Math.hypot(vx,vy);if(s>1600){vx*=1600/s;vy*=1600/s;}if(s<BASIS){vx=BASIS*0.85;vy=BASIS*0.55;}}
+ p.addEventListener('pointerup',los);p.addEventListener('pointercancel',los);
+ function start(){grenzen();requestAnimationFrame(function(t){vorher=t;requestAnimationFrame(schritt);});}
+ addEventListener('resize',grenzen);
+ if(img&&!img.complete)img.addEventListener('load',start,{once:true});else start();
+})();
+</script>
 </main>
 <footer class="fuss">© Copyright 2026 Henning Ross. All rights reserved. <a href="impressum.html">IMPRESSUM</a> <a href="datenschutz.html">DATENSCHUTZ</a></footer>
 <script src="assets/galerie.js"></script></body></html>
