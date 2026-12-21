@@ -37,6 +37,12 @@
     }
     function geh(d){ location.replace('#bild-'+(((i+d+bilder.length)%bilder.length)+1)); zeig(); }
     e.querySelector('.vor').onclick=function(){geh(1)}; e.querySelector('.zurueck').onclick=function(){geh(-1)}; var mi=e.querySelector('.mitte'); if(mi) mi.onclick=function(){ location.hash=''; };
+    // Wischen auf dem Handy: nach links = naechstes Bild, nach rechts = vorheriges Bild
+    var tx=null, ty=0;
+    e.addEventListener('touchstart',function(ev){ if(ev.touches.length!==1){tx=null;return;} tx=ev.touches[0].clientX; ty=ev.touches[0].clientY; },{passive:true});
+    e.addEventListener('touchmove',function(ev){ if(tx===null)return; var dx=ev.touches[0].clientX-tx, dy=ev.touches[0].clientY-ty; if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)) ev.preventDefault(); },{passive:false});   // verhindert, dass der Browser die Wischbewegung als 'Zurueck' deutet
+    e.addEventListener('touchend',function(ev){ if(tx===null||e.hidden)return; var dx=ev.changedTouches[0].clientX-tx, dy=ev.changedTouches[0].clientY-ty; tx=null;
+      if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3){ ev.preventDefault(); geh(dx<0?1:-1); } },{passive:false});
     document.addEventListener('keydown',function(ev){ if(e.hidden)return; if(ev.key==='ArrowRight')geh(1); if(ev.key==='ArrowLeft')geh(-1); if(ev.key==='Escape')location.hash=''; });
     // Vollbild-Ansicht wie auf der alten photofolio-Seite: gruener Mauszeiger, links Pfeil zurueck, rechts Pfeil vor, in der Mitte vier Kaestchen = zurueck zur Galerie-Uebersicht
     var pf=e.querySelector('.pfeil');
