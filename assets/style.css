@@ -181,3 +181,9 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:n
 .einstieg-text{display:block;margin-top:4px;font-family:Lato,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.5}
 .zwischentitel{margin:0 0 clamp(16px,1.8vw,28px);font-family:Montserrat,"Helvetica Neue",Arial,sans-serif;font-weight:700;font-size:13px;letter-spacing:2.2px;text-transform:uppercase}
 .raster.abschnitt{margin-bottom:clamp(56px,7vw,120px)}
+
+/* Mitarbeitende: Bloecke pro Unternehmen */
+.mablock{margin:clamp(44px,6vw,100px) 0 0}
+.makunde{font-family:Montserrat,"Helvetica Neue",Arial,sans-serif;font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 18px}
+.makunde a{border-bottom:1px solid currentColor;padding-bottom:2px}
+.makunde a:hover{opacity:.55}
