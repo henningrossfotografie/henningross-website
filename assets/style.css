@@ -191,3 +191,5 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:n
 /* Wischen in der Grossansicht: Browser soll die Bewegung nicht als Zurueck-Geste nutzen */
 html,body{overscroll-behavior-x:none}
 .einzel{touch-action:pan-y pinch-zoom}
+
+.kontakt .team{font-weight:400;padding-left:38px;margin:4px 0 14px}
