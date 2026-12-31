@@ -193,3 +193,20 @@ html,body{overscroll-behavior-x:none}
 .einzel{touch-action:pan-y pinch-zoom}
 
 .kontakt .team{font-weight:400;padding-left:38px;margin:4px 0 14px}
+
+/* Profilseite Über Henning Ross */
+.profil-portrait{max-width:380px}.profil-portrait img{width:100%;height:auto;display:block}
+.profil-h2{margin-top:2em;font-family:Montserrat,"Helvetica Neue",Arial,sans-serif;font-weight:700;font-size:15px;letter-spacing:.14em;text-transform:uppercase}
+.profil-blick{display:grid;grid-template-columns:max-content 1fr;gap:8px 28px;margin-top:14px}
+.profil-blick dt{font-family:Montserrat,"Helvetica Neue",Arial,sans-serif;font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding-top:4px}
+.profil-blick dd{margin:0}
+@media (max-width:600px){.profil-blick{grid-template-columns:1fr;gap:2px}.profil-blick dd{margin-bottom:10px}}
+.profil-liste{list-style:none;margin:14px 0 0;padding:0;font-family:Lato,"Helvetica Neue",Arial,sans-serif;font-size:17px;line-height:1.6}
+.profil-liste li{margin-bottom:10px}.profil-liste a b{font-family:Montserrat,"Helvetica Neue",Arial,sans-serif;font-size:14px;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid currentColor;margin-right:6px}
+.leistung h3 a{border-bottom:1px solid currentColor}.leistung h3 a:hover,.profil-liste a:hover{opacity:.55}
+.profil-hinweis{font-size:14px!important;color:#555}
+.profil-link{margin-top:18px;font-family:Montserrat,"Helvetica Neue",Arial,sans-serif;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase}.profil-link a{border-bottom:1px solid currentColor}
+.projektinfo.profil-titel{grid-template-columns:1fr;margin-bottom:clamp(20px,2.2vw,34px)}
+.profil-oben{display:grid;grid-template-columns:minmax(240px,380px) minmax(0,680px);gap:clamp(28px,3.5vw,60px);align-items:start}
+.profil-oben .projekttext>p:first-child{margin-top:-.3em}
+@media (max-width:800px){.profil-oben{grid-template-columns:1fr}.profil-portrait{max-width:420px}}
